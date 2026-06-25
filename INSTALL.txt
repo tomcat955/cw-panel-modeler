@@ -1,0 +1,38 @@
+CW PANEL MODELER  -  portable bundle
+====================================
+
+WHAT THIS IS
+  The parametric CW mesh-panel generator + enrichment-box generator
+  (Python / build123d -> STEP + dimensioned shop prints + 3D viewers).
+
+REQUIREMENTS ON THE TARGET MACHINE
+  - Windows 64-bit
+  - Python 3.12 (64-bit) from https://www.python.org/downloads/
+      * During install, CHECK "Add python.exe to PATH"
+      * The standard python.org installer includes tkinter (needed by the form)
+  The bundled wheels are built for Windows x64 + Python 3.12. A different OS or
+  Python version may not install offline (see fallback below).
+
+INSTALL  (one time)
+  1. Download/unzip this repo to a normal folder (Desktop is fine).
+  2. Double-click  install.bat
+       - creates a local "venv" and installs every dependency from .\wheels
+         (offline, no internet needed).
+
+RUN
+  - Double-click  run.bat                 (opens the panel form)
+  - Other entry points (command prompt in this folder):
+       venv\Scripts\python app\view_enrichbox.py    (enrichment-box 3D viewer + measure)
+       venv\Scripts\python app\select_parts.py      (click-to-select parts)
+       venv\Scripts\python app\place_latches.py      (drag-to-place latches)
+       venv\Scripts\python app\export_box.py out.step  (export STEP, English units)
+
+FOLDERS
+  app\           the source code + the latch STEP it uses
+  wheels\        every Python dependency, as offline wheels
+  requirements.txt / install.bat / run.bat
+
+FALLBACK (online install, if offline fails)
+  Install Python 3.12, then in this folder:
+     python -m venv venv
+     venv\Scripts\pip install -r requirements.txt
